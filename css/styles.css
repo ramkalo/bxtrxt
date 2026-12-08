@@ -289,7 +289,10 @@ body {
     display: block;
     max-width: 100%;
     max-height: calc(100vh - 250px);
-    background: #000;
+    /* Checkerboard behind the canvas so transparent pixels read as transparent (display only) */
+    background-color: #2a2a2a;
+    background-image: conic-gradient(#3a3a3a 25%, transparent 0 50%, #3a3a3a 0 75%, transparent 0);
+    background-size: 16px 16px;
 }
 
 /* Timestamp overlay — floats above mainCanvas, no interaction, matches its display size */
@@ -353,6 +356,16 @@ body {
 .blank-canvas-label {
     font-size: 1rem;
     color: var(--text-dim);
+}
+
+.blank-transparent-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    cursor: pointer;
+    margin-bottom: 12px;
 }
 
 /* Mobile-only Load Canvas button on the empty page (hidden on desktop) */

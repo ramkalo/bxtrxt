@@ -280,7 +280,14 @@ void main() {
     if (!${blend.thresholdFn}(c, src)) { fragColor = c; return; }
     vec3 blended = ${blend.blendFn}(c.rgb, src.rgb);
     float weight = ${fade ? `${fade.fnName}()` : '1.0'};
-    fragColor = vec4(mix(c.rgb, blended, src.a * weight), c.a);
+    // W3C source-over with blending: the blend term only applies where the backdrop exists
+    // (weighted by its alpha); over transparent backdrop the sticker's own color shows.
+    // With an opaque backdrop (ab == 1) this reduces to mix(c.rgb, blended, sa).
+    float sa = src.a * weight;
+    float ab = c.a;
+    float ao = sa + ab * (1.0 - sa);
+    vec3 rgb = (sa * ab * blended + sa * (1.0 - ab) * src.rgb + (1.0 - sa) * ab * c.rgb) / max(ao, 1e-5);
+    fragColor = vec4(rgb, ao);
 }`;
 }
 

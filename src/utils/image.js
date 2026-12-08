@@ -69,9 +69,12 @@ export function loadBlankCanvas(width, height, color) {
     const offscreen = document.createElement('canvas');
     offscreen.width = width;
     offscreen.height = height;
-    const ctx = offscreen.getContext('2d');
-    ctx.fillStyle = color;
-    ctx.fillRect(0, 0, width, height);
+    // 'transparent' leaves the canvas cleared (alpha 0) so effects like Text export on alpha.
+    if (color !== 'transparent') {
+        const ctx = offscreen.getContext('2d');
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, width, height);
+    }
 
     setOriginalImage(offscreen);
     setOriginalFileBytes(null); // blank canvas has no source file / metadata
@@ -87,7 +90,8 @@ export function loadBlankCanvas(width, height, color) {
     document.getElementById('compareBtnMobile').disabled = false;
 
     processImage();
-    showNotification(`Blank ${color === '#ffffff' ? 'white' : 'black'} canvas loaded`);
+    const colorName = color === 'transparent' ? 'transparent' : color === '#ffffff' ? 'white' : 'black';
+    showNotification(`Blank ${colorName} canvas loaded`);
 }
 
 export function loadBlendMapImage(file) {

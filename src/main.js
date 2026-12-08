@@ -91,7 +91,7 @@ document.getElementById('canvasModal').addEventListener('click', function(e) {
     if (e.target === this) this.classList.add('hidden');
     const btn = e.target.closest('[data-w]');
     if (btn) {
-        loadBlankCanvas(parseInt(btn.dataset.w), parseInt(btn.dataset.h), btn.dataset.color);
+        loadBlankCanvas(parseInt(btn.dataset.w), parseInt(btn.dataset.h), blankColor(btn.dataset.color));
         this.classList.add('hidden');
     }
 });
@@ -188,23 +188,33 @@ document.getElementById('dropZoneCanvasBtn').addEventListener('click', function(
     document.getElementById('canvasModal').classList.remove('hidden');
 });
 
-document.getElementById('blankWhite1080').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1920, 1080, '#ffffff'); });
-document.getElementById('blankBlack1080').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1920, 1080, '#000000'); });
-document.getElementById('blankWhite1440').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(2560, 1440, '#ffffff'); });
-document.getElementById('blankBlack1440').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(2560, 1440, '#000000'); });
+// "Transparent background" toggles (drop zone + Load Canvas modal) — kept in sync. When checked,
+// every blank-canvas size loads fully transparent instead of its white/black fill.
+const blankTransparentToggles = document.querySelectorAll('.blank-transparent-toggle');
+blankTransparentToggles.forEach(cb => cb.addEventListener('change', () => {
+    blankTransparentToggles.forEach(other => { other.checked = cb.checked; });
+}));
+function blankColor(color) {
+    return blankTransparentToggles[0]?.checked ? 'transparent' : color;
+}
 
-document.getElementById('blankWhite1080p').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1080, 1920, '#ffffff'); });
-document.getElementById('blankBlack1080p').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1080, 1920, '#000000'); });
-document.getElementById('blankWhite1440p').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1440, 2560, '#ffffff'); });
-document.getElementById('blankBlack1440p').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1440, 2560, '#000000'); });
+document.getElementById('blankWhite1080').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1920, 1080, blankColor('#ffffff')); });
+document.getElementById('blankBlack1080').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1920, 1080, blankColor('#000000')); });
+document.getElementById('blankWhite1440').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(2560, 1440, blankColor('#ffffff')); });
+document.getElementById('blankBlack1440').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(2560, 1440, blankColor('#000000')); });
 
-document.getElementById('blankWhite3440').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(3440, 1440, '#ffffff'); });
-document.getElementById('blankBlack3440').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(3440, 1440, '#000000'); });
-document.getElementById('blankWhite3440p').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1440, 3440, '#ffffff'); });
-document.getElementById('blankBlack3440p').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1440, 3440, '#000000'); });
+document.getElementById('blankWhite1080p').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1080, 1920, blankColor('#ffffff')); });
+document.getElementById('blankBlack1080p').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1080, 1920, blankColor('#000000')); });
+document.getElementById('blankWhite1440p').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1440, 2560, blankColor('#ffffff')); });
+document.getElementById('blankBlack1440p').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1440, 2560, blankColor('#000000')); });
 
-document.getElementById('blankWhite1920sq').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1920, 1920, '#ffffff'); });
-document.getElementById('blankBlack1920sq').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1920, 1920, '#000000'); });
+document.getElementById('blankWhite3440').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(3440, 1440, blankColor('#ffffff')); });
+document.getElementById('blankBlack3440').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(3440, 1440, blankColor('#000000')); });
+document.getElementById('blankWhite3440p').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1440, 3440, blankColor('#ffffff')); });
+document.getElementById('blankBlack3440p').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1440, 3440, blankColor('#000000')); });
+
+document.getElementById('blankWhite1920sq').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1920, 1920, blankColor('#ffffff')); });
+document.getElementById('blankBlack1920sq').addEventListener('click', function(e) { e.stopPropagation(); loadBlankCanvas(1920, 1920, blankColor('#000000')); });
 
 document.getElementById('dropZone').addEventListener('dragover', function(e) {
     e.preventDefault();

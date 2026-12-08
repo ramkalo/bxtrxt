@@ -26,7 +26,7 @@ export let blendMapRot  = 0;
 export let blendMapZoom = 100;
 
 function init() {
-    const ctx = canvas.getContext('webgl2', { preserveDrawingBuffer: true, alpha: false });
+    const ctx = canvas.getContext('webgl2', { preserveDrawingBuffer: true, alpha: true, premultipliedAlpha: false });
     if (!ctx) throw new Error('WebGL2 is required. Please use Chrome, Firefox, or Edge.');
     gl = ctx;
     quadVAO = gl.createVertexArray();
